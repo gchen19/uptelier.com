@@ -1,0 +1,14 @@
+title: Uptelier
+description: "Open-source app that shows your AI coding agents on any screen: answer them from your phone, and open the CAD parts, KiCad boards, FPGA and chip designs they make."
+url: "https://www.uptelier.com"
+baseurl: ""
+repo_url: "https://github.com/gchen19/uptelier"
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+exclude:
+  - README.md
+  - scripts
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,75 @@
+# The recordings. `steps` are the captions, each with the second it starts at.
+# They come from scripts/demos/stories.js in the Uptelier repo.
+part:
+  alt: "Recording: a gripper jaw opens as a 3D model on the phone, a red arrow and the words Make this arm 10 mm longer are sent to the agent, and the open view shows the longer jaw."
+  steps:
+    - [0, "The agent names a file. Tap it."]
+    - [1.9, "Turn the real STEP model."]
+    - [6.1, "Mark it up and ask for a change."]
+    - [11.1, "The open view follows the new file."]
+
+tabs:
+  - id: board
+    tab: "A circuit board"
+    title: "Move a capacitor with one arrow"
+    text: "The schematic says that C3 belongs to U2, and the layout has it at the other end of the board. You read the KiCad files themselves here, not only what goes to the factory."
+    alt: "Recording: a KiCad schematic, then the board layout; an arrow asks for capacitor C3 to go next to U2, and the open layout updates."
+    steps:
+      - [0, "Open the KiCad schematic."]
+      - [7.7, "C3 belongs to U2. Where is it on the board?"]
+      - [12.3, "Too far away. Point and say so."]
+      - [17.2, "The open layout follows."]
+  - id: fpga
+    tab: "An FPGA"
+    title: "See why the timing fails"
+    text: "The report stops at 57 of 100 MHz, and the floorplan draws the slowest path on the chip. Ask for a pipeline, and the same view shows the new build at 107.9 MHz."
+    alt: "Recording: a timing report at 57 of 100 MHz, the slowest path drawn on the FPGA floorplan, and the same view at 107.9 MHz after the agent adds a pipeline."
+    steps:
+      - [0, "Open the report: it misses 100 MHz."]
+      - [5.5, "See the slowest path on the chip."]
+      - [11.8, "Ask for a pipeline."]
+      - [16.3, "The new build, in the same view."]
+  - id: chip
+    tab: "A chip"
+    title: "Zoom from the whole die to single wires"
+    text: "This GDS layout is mostly filler, so the agent is asked for a smaller die. Rule check (DRC) results can be shown on the layout, and a LibreLane run gets a page of its own."
+    alt: "Recording: a chip layout, zoomed in to the wires; after a request for a smaller die the same view shows it in 41% of the area."
+    steps:
+      - [0, "The layout is done. Open the GDS."]
+      - [3.8, "Zoom in, down to the wires."]
+      - [9.2, "Only a third is used. Ask for a smaller die."]
+      - [13.6, "The same chip in 41% of the area."]
+  - id: slides
+    tab: "A slide deck"
+    title: "Question a number, then fix the slide"
+    text: "It doesn't have to be a change. Ask what is behind a number on a PowerPoint slide, read the answer, then have it put on the slide."
+    alt: "Recording: a PowerPoint slide shows efficiency dropping at 3 A; the agent explains the loss, then adds the breakdown to the slide."
+    steps:
+      - [0, "Open the PowerPoint the agent made."]
+      - [5.9, "Ask what is behind a slide."]
+      - [10.4, "Read the answer."]
+      - [14.4, "Have it put on the slide."]
+  - id: order
+    tab: "Fab files"
+    title: "Look at the board before you order it"
+    text: "The Gerber zip opens as the finished board, both sides. Then read what the agent changed since the last commit, line by line."
+    alt: "Recording: a Gerber zip shown as a finished board, top and bottom, followed by the colored diff of a firmware file."
+    steps:
+      - [0, "Open the fabrication zip."]
+      - [1.8, "See the finished board, both sides."]
+      - [5.9, "Then read what changed."]
+
+unblock:
+  alt: "Recording: a banner shows that the firmware agent needs permission; the answer sheet shows the command, and Yes lets it finish."
+  steps:
+    - [0, "You are reading one agent."]
+    - [4.5, "Another one needs a yes."]
+    - [6.2, "See exactly what it wants to run."]
+    - [10.1, "Answer, and it carries on."]
+
+desk:
+  alt: "Recording: the same conversation on a computer and a phone, each showing what the other sent."
+  steps:
+    - [0, "Ask for something at the computer."]
+    - [4.0, "The phone has the same terminal."]
+    - [5.9, "Reply there; the computer keeps up."]

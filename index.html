@@ -1,0 +1,163 @@
+---
+layout: default
+---
+{% assign d = site.data.demos %}{% assign docs = site.repo_url | append: "/blob/main/docs" %}<main>
+<section class="hero">
+ <div class="say">
+  <h1>See and steer your AI coding agents from any screen</h1>
+  <p class="lede">Including the parts, boards and files they make.</p>
+  <p>Uptelier runs on your own computer and puts every agent working there on one page: Claude Code, Codex, Antigravity CLI, OpenCode, Copilot CLI and others. Open it on your phone and you are in the same live terminals.</p>
+  <p class="do"><a class="button" href="#install">Install it</a> <a class="button quiet" href="{{ site.repo_url }}">View on GitHub</a></p>
+  <p class="small">Free and open source, for macOS, Linux and Windows.{% if site.data.release.version %} Latest release: <a href="{{ site.data.release.url }}">{{ site.data.release.version }}</a>.{% endif %}</p>
+ </div>
+ <div class="tile">
+  <div class="bowl">
+   <span class="sheet"></span>
+   {% include screen.html id="part" alt=d.part.alt %}
+   <i class="a1"></i><i class="a2"></i><i class="a3"><b></b></i><i class="a4"></i><i class="a5"></i>
+  </div>
+  <div class="under">
+   {% include steps.html for="part" steps=d.part.steps %}
+   <button class="pause" type="button" data-for="part">Pause</button>
+  </div>
+ </div>
+</section>
+
+<section class="band blue" id="look"><div class="wrap">
+ <h2>Look, ask, see it change</h2>
+ <p class="lede">A chat window can't show you a board or a chip. Uptelier opens the file on your phone, lets you draw on what you see, and sends that back to the agent. When the agent changes the file, the view you have open follows.</p>
+ <div class="tabs" role="tablist" aria-label="Demos by kind of file">{% for t in d.tabs %}<button type="button" role="tab" id="t-{{ t.id }}" aria-controls="p-{{ t.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ t.tab }}</button>{% endfor %}</div>
+ {% for t in d.tabs %}<div class="panel{% unless forloop.first %} off{% endunless %}" role="tabpanel" id="p-{{ t.id }}" aria-labelledby="t-{{ t.id }}">
+  <div>
+   <h3>{{ t.title }}</h3>
+   <p>{{ t.text }}</p>
+   {% include steps.html for=t.id steps=t.steps %}
+   <button class="pause" type="button" data-for="{{ t.id }}">Pause</button>
+  </div>
+  {% include screen.html id=t.id alt=t.alt %}
+ </div>
+ {% endfor %}
+ <p class="small">The recordings show the real app. The agent in them follows a script, and its files were made beforehand with FreeCAD, KiCad, Yosys, nextpnr, LibreLane and python-pptx. <a href="{{ docs }}/development.md#tools-behind-the-demos">How to make them again</a></p>
+</div></section>
+
+<section class="band" id="agents"><div class="wrap">
+ <h2>Keep up with your agents</h2>
+ <div class="row">
+  <div>
+   <h3>Unblock one from anywhere</h3>
+   <p>You are reading one agent when another stops to ask permission. A banner says which one, and what it wants to run. With <a href="{{ docs }}/notifications.md">notifications</a> set up, your phone tells you even when the app is closed.</p>
+   {% include steps.html for="unblock" steps=d.unblock.steps %}
+   <button class="pause" type="button" data-for="unblock">Pause</button>
+  </div>
+  <div class="stage">{% include screen.html id="unblock" alt=d.unblock.alt %}</div>
+ </div>
+ <div class="row wide">
+  <div>
+   <h3>Start at the desk, carry on from the sofa</h3>
+   <p>One terminal can be open on several devices at once, and all of them follow along. Your agents run in ordinary terminals on your machine. Close the page and nothing stops.</p>
+   {% include steps.html for="desk" steps=d.desk.steps %}
+   <button class="pause" type="button" data-for="desk">Pause</button>
+  </div>
+  <div class="stage pair">{% include screen.html id="desk" kind="desk" alt=d.desk.alt %}{% include screen.html id="sofa" alt="The phone in the same recording." %}</div>
+ </div>
+ <dl class="more">
+  <div><dt>Chat or raw terminal</dt><dd>Read a conversation as messages, with the agent's questions as buttons, or switch to the terminal itself, with the keys a phone keyboard lacks.</dd></div>
+  <div><dt>Sign in from the phone</dt><dd>When <code>aws login</code>, <code>gh</code> or an agent waits for a browser, a card has the page, the code and what to do next.</dd></div>
+  <div><dt>Speak instead of typing</dt><dd>Optional. Your own computer writes down what you say, and you check it before it is sent.</dd></div>
+  <div><dt>Review the changes</dt><dd>Changed files and colored diffs, across the git worktrees your agents use. Read-only.</dd></div>
+  <div><dt>Hand files over</dt><dd>An agent session on one machine can pass files to a session on another.</dd></div>
+  <div><dt>Add your own agent</dt><dd>Any terminal coding CLI works with <a href="{{ docs }}/agents.md">a few lines of JSON</a>.</dd></div>
+ </dl>
+ <p><a href="{{ docs }}/features.md">Every feature</a></p>
+</div></section>
+
+<section class="band sand" id="files"><div class="wrap">
+ <h2>What opens</h2>
+ <p class="lede">Files are read and drawn on your own device. Nothing is uploaded to a viewing service.</p>
+ <ul class="formats">{% for f in site.data.formats %}
+  <li><h3>{{ f.name }}</h3><p class="files">{{ f.files }}</p><p>{{ f.does }}</p></li>{% endfor %}
+ </ul>
+ <p>SolidWorks, Inventor, Fusion and Altium files don't open: have the agent export STEP or Gerber. <a href="{{ docs }}/files.md#what-opens">The full list, with every extension</a></p>
+</div></section>
+
+<section class="band" id="compare"><div class="wrap">
+ <h2>Is it the right one for you?</h2>
+ <p class="lede">Uptelier is for one person with several agents running, who is often away from the desk. It shows and relays. It doesn't re-prompt, schedule or approve anything for you.</p>
+ <div class="scroll"><table class="stack">
+  <caption>Compared with two good projects in the same space, from their documentation and source in December 2026</caption>
+  <thead><tr><th scope="col"><span class="vh">What</span></th><th scope="col">Uptelier</th><th scope="col"><a href="https://github.com/Ark0N/Codeman">Codeman</a></th><th scope="col"><a href="https://github.com/siteboon/claudecodeui">CloudCLI</a></th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Built for</th><td data-l="Uptelier">Watching and steering, by hand</td><td data-l="Codeman">Keeping agents busy unattended</td><td data-l="CloudCLI">A web IDE and chat, self-hosted or as a paid cloud</td></tr>
+   <tr><th scope="row">Claude runs in</th><td data-l="Uptelier">A real terminal, shared live</td><td data-l="Codeman">A real terminal, shared live</td><td data-l="CloudCLI">The Agent SDK for chat, or a shell beside it</td></tr>
+   <tr><th scope="row">CAD, PCB, FPGA and chip viewers</th><td data-l="Uptelier">Yes</td><td data-l="Codeman">No</td><td data-l="CloudCLI">No</td></tr>
+   <tr><th scope="row">Windows without WSL</th><td data-l="Uptelier">Yes</td><td data-l="Codeman">No</td><td data-l="CloudCLI">Yes</td></tr>
+   <tr><th scope="row">Automation</th><td data-l="Uptelier">None, on purpose</td><td data-l="Codeman">Schedules, auto-resume, agents driving agents</td><td data-l="CloudCLI">Scheduled messages, more through plugins</td></tr>
+   <tr><th scope="row">Editing and committing in the browser</th><td data-l="Uptelier">No, viewing only</td><td data-l="Codeman">Some editing</td><td data-l="CloudCLI">Yes</td></tr>
+   <tr><th scope="row">More than one user</th><td data-l="Uptelier">No</td><td data-l="Codeman">Yes</td><td data-l="CloudCLI">In the cloud version</td></tr>
+  </tbody>
+ </table></div>
+ <p>If you want agents that keep going overnight, use Codeman. If you want an IDE in the browser, use CloudCLI.</p>
+</div></section>
+
+<section class="band ink" id="security"><div class="wrap">
+ <h2>It is a remote shell, so keep it private</h2>
+ <div class="two">
+  <div>
+   <p class="lede">Whoever can reach Uptelier's port has a terminal on your computer, as you. There is no login. The network is the gate.</p>
+   <p>By default it listens only on the computer it runs on, and <a href="https://tailscale.com/">Tailscale</a> lets in your other devices. You can also require your own Tailscale login on every request. Don't put it on the open internet.</p>
+   <p><a href="{{ site.repo_url }}/blob/main/security.md">The threat model, and what is still open</a></p>
+  </div>
+  <div>
+   <h3>Good to know before you install</h3>
+   <ul>
+    <li>Terminals survive a restart of Uptelier, not of the computer.</li>
+    <li>The file browser and git review only read. The agent or the terminal makes the changes.</li>
+    <li>It is in use on Linux and macOS. Windows 11 and iPhone have been tried by hand, and recent versions haven't been tried on a real Android phone.</li>
+    <li>Codex and Copilot CLI were tried without an account, so parts of their chat view are untested.</li>
+   </ul>
+   <p><a href="{{ docs }}/limitations.md">All known limitations</a></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="install"><div class="wrap">
+ <h2>Install it</h2>
+ <p class="lede">Set it up on the computer where your agents run. The phone only needs Tailscale and a browser.</p>
+ <div class="tabs" role="tablist" aria-label="Your computer">
+  <button type="button" role="tab" id="t-mac" aria-controls="p-mac" aria-selected="true">macOS</button><button type="button" role="tab" id="t-linux" aria-controls="p-linux" aria-selected="false" tabindex="-1">Linux</button><button type="button" role="tab" id="t-win" aria-controls="p-win" aria-selected="false" tabindex="-1">Windows</button>
+ </div>
+ <div class="panel code" role="tabpanel" id="p-mac" aria-labelledby="t-mac">
+  <p>You need <a href="https://nodejs.org/">Node.js</a> 18 or newer, <a href="https://github.com/tmux/tmux">tmux</a>, and <a href="https://tailscale.com/">Tailscale</a> signed in on the computer and the phone.</p>
+  <div class="cmd"><pre>git clone https://github.com/gchen19/uptelier.git
+cd uptelier
+npm run setup
+sudo tailscale serve --bg http://localhost:7682
+launchctl load ~/Library/LaunchAgents/com.uptelier.plist</pre></div>
+ </div>
+ <div class="panel code off" role="tabpanel" id="p-linux" aria-labelledby="t-linux">
+  <p>You need <a href="https://nodejs.org/">Node.js</a> 18 or newer, <a href="https://github.com/tmux/tmux">tmux</a>, <code>make</code>, <code>g++</code> and Python, and <a href="https://tailscale.com/">Tailscale</a> signed in on the computer and the phone. The steps are written for Ubuntu and Debian.</p>
+  <div class="cmd"><pre>git clone https://github.com/gchen19/uptelier.git
+cd uptelier
+npm run setup
+sudo tailscale serve --bg http://localhost:7682
+systemctl --user start uptelier</pre></div>
+ </div>
+ <div class="panel code off" role="tabpanel" id="p-win" aria-labelledby="t-win">
+  <p>In PowerShell. After the first line, open a new window, so that it finds Node.js and Git. It runs natively, without WSL or tmux. You also need <a href="https://tailscale.com/">Tailscale</a> signed in on the computer and the phone. <a href="{{ docs }}/windows.md">More on Windows</a></p>
+  <div class="cmd"><pre>winget install OpenJS.NodeJS.LTS Git.Git
+git clone https://github.com/gchen19/uptelier.git $env:USERPROFILE\uptelier
+cd $env:USERPROFILE\uptelier; npm ci
+Copy-Item .env.example .env
+powershell -ExecutionPolicy Bypass -File scripts\install-service.ps1 -Native
+tailscale serve --bg http://localhost:7682</pre></div>
+ </div>
+ <ol class="then">
+  <li><strong>On the computer,</strong> open <code>http://localhost:7682</code>.</li>
+  <li><strong>On the phone,</strong> open the <code>https://….ts.net</code> address that <code>tailscale serve</code> prints. <a href="{{ docs }}/setup.md#install-on-iphone-as-a-pwa-optional">Add it to your home screen</a> if you like.</li>
+  <li><strong>Tap +</strong> to start an agent.</li>
+ </ol>
+ <p>Something doesn't work? <a href="{{ site.repo_url }}#it-doesnt-open-on-another-device">When it doesn't open on another device</a>, or the <a href="{{ docs }}/setup.md">full setup guide</a>.</p>
+</div></section>
+</main>
+{% include footer.html %}
+<script src="{{ '/assets/site.js' | relative_url }}" defer></script>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if page.url == "/" %}{% assign full_title = "Uptelier: see and steer your AI coding agents from any screen" %}{% else %}{% assign full_title = page.title | append: " · Uptelier" %}{% endif %}{% assign desc = page.description | default: site.description %}
+<title>{{ full_title | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+{% if page.noindex %}<meta name="robots" content="noindex">
+{% endif %}<meta property="og:type" content="website">
+<meta property="og:site_name" content="Uptelier">
+<meta property="og:title" content="{{ full_title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:image" content="{{ '/assets/social-preview.png' | absolute_url }}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Uptelier: see and steer your AI coding agents from any screen, and the parts, boards and files they make">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% if page.url == "/" %}{% include structured-data.html %}{% endif %}
+<link rel="icon" href="{{ '/assets/tab.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" sizes="48x48">
+<link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+ <a class="logo" href="{{ '/' | relative_url }}"><img class="on-light" src="{{ '/assets/logo-on-light.svg' | relative_url }}" alt="Uptelier" width="136" height="36"><img class="on-dark" src="{{ '/assets/logo-on-dark.svg' | relative_url }}" alt="Uptelier" width="136" height="36"></a>
+ <nav aria-label="Main">
+  <a href="{{ '/#look' | relative_url }}">Demos</a>
+  <a href="{{ '/#files' | relative_url }}">Files</a>
+  <a href="{{ '/#compare' | relative_url }}">Compare</a>
+  <a href="{{ '/#security' | relative_url }}">Security</a>
+  <a href="{{ '/#install' | relative_url }}">Install</a>
+  <a href="{{ site.repo_url }}">GitHub</a>
+ </nav>
+</div></header>
+{{ content }}
+</body>
+</html>

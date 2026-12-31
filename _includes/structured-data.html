@@ -1,0 +1,27 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": "{{ '/#website' | absolute_url }}", "name": "Uptelier", "url": "{{ '/' | absolute_url }}" },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "{{ '/#software' | absolute_url }}",
+      "name": "Uptelier",
+      "description": {{ site.description | jsonify }},
+      "url": "{{ '/' | absolute_url }}",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "keywords": "AI coding agents, Claude Code on phone, Codex, OpenCode, remote terminal, tmux, KiCad viewer, STEP viewer, GDS viewer, FPGA floorplan",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },{% if site.data.release.version %}
+      "softwareVersion": {{ site.data.release.version | jsonify }},{% endif %}
+      "softwareRequirements": "Node.js 18 or newer; tmux on macOS and Linux; Tailscale or another private network",
+      "downloadUrl": "{{ site.repo_url }}",
+      "sameAs": ["{{ site.repo_url }}"],
+      "image": "{{ '/assets/social-preview.png' | absolute_url }}",
+      "author": { "@type": "Person", "name": "George Chen", "url": "https://www.gctechnologyconsulting.com/" }
+    }
+  ]
+}
+</script>

@@ -1,0 +1,13 @@
+# From "What opens" in docs/files.md of the Uptelier repo, shortened.
+- { name: "Parts and assemblies", files: "STEP, IGES, BREP, FreeCAD, STL, 3MF, OBJ, PLY, glTF", does: "Turn, cut a section, measure, isolate parts" }
+- { name: "Schematics and boards", files: "KiCad 6 and later", does: "Sheets, layers, nets, footprints" }
+- { name: "PCB fabrication", files: "Gerber, drill files, or a zip of them", does: "The finished board, both sides" }
+- { name: "FPGA", files: "nextpnr, Vivado and Quartus floorplans, Yosys netlists", does: "Every cell, and the slowest paths on the chip" }
+- { name: "Chip layout", files: "GDS, OASIS, LEF, DEF", does: "Layers, cells, measure, rule check results" }
+- { name: "Waveforms and curves", files: "VCD, FST, Touchstone, SPICE raw", does: "Cursors, analog curves, Smith chart" }
+- { name: "CNC and 3D print", files: "G-code", does: "The toolpath, layer by layer" }
+- { name: "Drawings", files: "DXF", does: "Layers, layouts, measure" }
+- { name: "Reports and logs", files: "Vivado, Quartus, nextpnr, OpenROAD, Verilator and more", does: "Timing, the worst paths, the first error" }
+- { name: "Documents and tables", files: "PDF, Word, PowerPoint, Excel, Markdown, notebooks, CSV", does: "Search, comments, sort and filter" }
+- { name: "Code and web pages", files: "Any text file, HTML", does: "Colored code and diffs, page preview in a sandbox" }
+- { name: "Pictures, video, sound", files: "PNG, JPEG, SVG, MP4, WebM, MP3, WAV and more", does: "Zoom and play" }

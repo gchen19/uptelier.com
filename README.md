@@ -1,0 +1,49 @@
+# uptelier.com
+
+Source for www.uptelier.com, the website for [Uptelier](https://github.com/gchen19/uptelier).
+It's a Jekyll site for GitHub Pages, set up like [silkrein.com](https://github.com/gchen19/silkrein.com).
+
+## Change something
+
+Edit on github.com or in an editor and push to `main`. The site rebuilds in a minute or two.
+
+| To change | Edit |
+|---|---|
+| Page text, the comparison, the install steps | `index.html` |
+| The recordings' titles and captions | `_data/demos.yml` |
+| The list of file types | `_data/formats.yml` |
+| Colors and layout | `assets/site.css` |
+| Header, page title, social preview | `_layouts/default.html` |
+| Footer | `_includes/footer.html` |
+
+The logo files, the tab icon and `social-preview.png` are unchanged copies from `brand/`
+in the Uptelier repo.
+
+## Keep it right when Uptelier changes
+
+These are copied by hand from the Uptelier repo, so look at them when it changes:
+
+- install steps: `README.md`, `docs/setup.md`, `docs/windows.md`
+- the comparison, dated December 2026: `README.md`
+- "Good to know before you install": `docs/limitations.md`
+- file types: `docs/files.md`
+
+After new demo recordings, run `scripts/make_demos.sh ../uptelier`. It cuts the phone
+and computer screens out of `docs/demos/`. Then check the caption times in `_data/demos.yml`.
+
+The "Latest release" line fills itself once Uptelier has a GitHub release; the site rebuilds daily.
+
+## Preview locally
+
+```sh
+gem install jekyll -v 3.10.0 && gem install jekyll-sitemap webrick
+jekyll serve
+```
+
+## Hosting
+
+- Repo settings, Pages: source **GitHub Actions**, custom domain `www.uptelier.com`, **Enforce HTTPS**.
+- DNS: `www` is a CNAME to `gchen19.github.io`; the bare `uptelier.com` has A records to
+  185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153.
+- Search: `robots.txt` and `/sitemap.xml` are built in. Add the domain in Google Search Console
+  and Bing Webmaster Tools once, and submit the sitemap.
