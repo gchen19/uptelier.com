@@ -5,7 +5,7 @@ heading: Keep Claude Code running on Windows, without WSL or tmux
 description: "On Linux, tmux keeps Claude Code running after you close the window. Uptelier does that natively on Windows 11, and puts the same terminals on your phone."
 summary: What tmux does on Linux, natively in PowerShell, with the same terminals on your phone.
 lede: "Claude Code runs on Windows by itself. What Windows doesn't come with is tmux, which keeps a session alive when its window closes. Uptelier brings a terminal service of its own for that, and shows the same terminals on your phone."
-checked: "Uptelier 1.0.0 on January 1, 2027"
+checked: "Uptelier 1.1.0 on January 1, 2027"
 last_modified_at: 2027-01-01
 ---
 ## What you get

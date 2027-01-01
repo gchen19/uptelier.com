@@ -5,7 +5,7 @@ heading: How to use Claude Code from your phone
 description: "Claude Code's Remote Control, a terminal app over SSH, or a page your own computer serves: what each needs, where the conversation goes, and which one fits you."
 summary: Remote Control, SSH with tmux, or Uptelier. What each one needs, and when it is the better choice.
 lede: "Three ways work today: Claude Code's own Remote Control, a terminal app over SSH, or a page that your computer serves to your phone. Uptelier is one of the third kind. We make it, so here is also when the others are the better choice."
-checked: "Uptelier 1.0.0 and Claude Code's documentation on January 1, 2027"
+checked: "Uptelier 1.1.0 and Claude Code's documentation on January 1, 2027"
 last_modified_at: 2027-01-01
 ---
 ## Which one fits

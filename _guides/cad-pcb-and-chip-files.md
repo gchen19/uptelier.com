@@ -5,7 +5,7 @@ heading: Look at the CAD, PCB and chip files your AI agent makes
 description: "Open the STEP parts, KiCad boards, Gerbers, FPGA floorplans and GDS layouts your AI coding agent makes, in a phone browser, and mark up what should change."
 summary: STEP, KiCad, Gerber, FPGA floorplans and GDS in a phone's browser, and how to send a marked-up view back.
 lede: "An agent can write a bracket, a board or a chip layout, and a chat can't show you any of them. Uptelier opens the file itself in your browser, on a phone or a computer, lets you draw on it, and sends that back to the agent."
-checked: "Uptelier 1.0.0 on January 1, 2027"
+checked: "Uptelier 1.1.0 on January 1, 2027"
 last_modified_at: 2027-01-01
 ---
 ## How a review goes

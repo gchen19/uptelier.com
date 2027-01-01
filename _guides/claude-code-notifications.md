@@ -5,7 +5,7 @@ heading: Get Claude Code notifications on your phone and computer
 description: "Install Uptelier as an app on iPhone, Android, Mac, Windows or Linux, and get a notification when Claude Code or another agent needs you or is done."
 summary: Install Uptelier as an app on iPhone, Android, Mac, Windows or Linux, and hear when an agent needs you.
 lede: "Uptelier can tell you when an agent asks for permission, has a question, stops on an error or is done. It is a web app: you install it from the browser, with no app store. An iPhone needs that step to get notifications at all."
-checked: "Uptelier 1.0.0 and the browser makers' help pages on January 1, 2027"
+checked: "Uptelier 1.1.0 and the browser makers' help pages on January 1, 2027"
 last_modified_at: 2027-01-01
 ---
 ## What you need first
