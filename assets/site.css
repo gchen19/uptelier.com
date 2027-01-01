@@ -15,7 +15,7 @@ h3{font-size:24px;margin-bottom:10px}
 p{margin:0 0 16px;max-width:62ch}
 .lede{font-size:21px;line-height:1.42}
 .small{font-size:16px}
-code,pre{font:400 .84em/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+code,pre{font:400 .84em/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none}
 code{overflow-wrap:anywhere}
 .band{padding:clamp(56px,7vw,104px) max(5vw,20px)}
 .wrap{max-width:1180px;margin:0 auto}
@@ -107,7 +107,7 @@ td,thead th{padding-left:16px}td:nth-child(2),th:nth-child(2){background:var(--s
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 72px;margin-top:28px}
 .two ul{margin:0 0 18px;padding-left:20px}.two li{margin-bottom:9px}
 
-.cmd{position:relative;margin:20px 0 28px;background:var(--night);color:#f5f3ee;border-radius:14px}
+.cmd{position:relative;margin:20px 0 28px;background:var(--night);color:#f5f3ee;color-scheme:dark;border-radius:14px}
 pre{margin:0;padding:22px 24px;overflow-x:auto;font-size:15.5px;line-height:1.75}
 .copy{width:max-content;position:absolute;top:10px;right:10px;font:500 16px/1 Jost,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid #8d816f;background:#3d362c;color:#fff;cursor:pointer}
 .then{padding-left:22px;margin:0 0 20px}.then li{margin-bottom:8px;max-width:66ch}
