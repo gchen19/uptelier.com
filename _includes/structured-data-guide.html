@@ -1,0 +1,15 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": {{ page.heading | default: page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": "{{ page.url | absolute_url }}",
+  "datePublished": "{{ page.published | default: page.last_modified_at | date: '%Y-%m-%d' }}",
+  "dateModified": "{{ page.last_modified_at | date: '%Y-%m-%d' }}",
+  "image": "{{ '/assets/social-preview.png' | absolute_url }}",
+  "author": { "@type": "Organization", "name": "GC Technology Consulting LLC", "url": "https://www.gctechnologyconsulting.com/" },
+  "about": { "@type": "SoftwareApplication", "@id": "{{ '/#software' | absolute_url }}", "name": "Uptelier", "url": "{{ '/' | absolute_url }}" },
+  "isPartOf": { "@type": "WebSite", "@id": "{{ '/#website' | absolute_url }}", "name": "Uptelier", "url": "{{ '/' | absolute_url }}" }
+}
+</script>

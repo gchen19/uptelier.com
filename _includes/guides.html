@@ -1,0 +1,4 @@
+<ul class="guides">{% assign sorted = site.guides | sort: "order" %}{% for g in sorted %}{% unless g.url == include.skip %}
+  <li><h3><a href="{{ g.url | relative_url }}">{{ g.heading | default: g.title }}</a></h3><p>{{ g.summary }}</p></li>{% endunless %}{% endfor %}{% if include.skip %}
+  <li><h3><a href="{{ '/' | relative_url }}">What Uptelier does</a></h3><p>The recordings, every file type, how it compares, and how to install it.</p></li>{% endif %}
+ </ul>

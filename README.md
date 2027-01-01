@@ -9,9 +9,11 @@ Edit on github.com or in an editor and push to `main`. The site rebuilds in a mi
 
 | To change | Edit |
 |---|---|
-| Page text, the comparison, the install steps | `index.html` |
+| Page text, the comparison, the install steps | `index.html`; the Windows steps are in `_includes/install-windows.html` |
 | The recordings' titles and captions | `_data/demos.yml` |
 | The list of file types | `_data/formats.yml` |
+| A guide page, its title and description for search | its file in `_guides/` |
+| The home page's description for search | `description` in `_config.yml` |
 | Colors and layout | `assets/site.css` |
 | Header, page title, social preview | `_layouts/default.html` |
 | Footer | `_includes/footer.html` |
@@ -27,6 +29,8 @@ These are copied by hand from the Uptelier repo, so look at them when it changes
 - the comparison, dated December 2026: `README.md`
 - "Good to know before you install": `docs/limitations.md`
 - file types: `docs/files.md`
+- the guides in `_guides/`: the docs above, and Claude Code's page on Remote Control. Change `checked` and
+  `last_modified_at` at the top when you have gone through one; the sitemap shows that date.
 
 After new demo recordings, run `scripts/make_demos.sh ../uptelier`. It cuts the phone
 and computer screens out of `docs/demos/`. Then check the caption times in `_data/demos.yml`.
@@ -36,7 +40,7 @@ The "Latest release" line fills itself once Uptelier has a GitHub release; the s
 ## Preview locally
 
 ```sh
-gem install jekyll -v 3.10.0 && gem install jekyll-sitemap webrick
+gem install jekyll -v 3.10.0 && gem install jekyll-sitemap kramdown-parser-gfm webrick
 jekyll serve
 ```
 
@@ -45,5 +49,6 @@ jekyll serve
 - Repo settings, Pages: source **GitHub Actions**, custom domain `www.uptelier.com`, **Enforce HTTPS**.
 - DNS: `www` is a CNAME to `gchen19.github.io`; the bare `uptelier.com` has A records to
   185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153.
-- Search: `robots.txt` and `/sitemap.xml` are built in. Add the domain in Google Search Console
-  and Bing Webmaster Tools once, and submit the sitemap.
+- Search: `robots.txt` lets in every crawler, AI assistants' included, and `/sitemap.xml` lists all
+  pages. Add the domain in Google Search Console and Bing Webmaster Tools once, and submit the
+  sitemap. There is no `llms.txt`: Google says that it ignores such files.

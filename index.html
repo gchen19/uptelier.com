@@ -1,5 +1,6 @@
 ---
 layout: default
+last_modified_at: 2027-01-01
 ---
 {% assign d = site.data.demos %}{% assign docs = site.repo_url | append: "/blob/main/docs" %}<main>
 <section class="hero">
@@ -45,7 +46,7 @@ layout: default
  <div class="row">
   <div>
    <h3>Unblock one from anywhere</h3>
-   <p>You are reading one agent when another stops to ask permission. A banner says which one, and what it wants to run. With <a href="{{ docs }}/notifications.md">notifications</a> set up, your phone tells you even when the app is closed.</p>
+   <p>You are reading one agent when another stops to ask permission. A banner says which one, and what it wants to run. With <a href="{{ '/claude-code-notifications/' | relative_url }}">notifications</a> set up, your phone tells you even when the app is closed.</p>
    {% include steps.html for="unblock" steps=d.unblock.steps %}
    <button class="pause" type="button" data-for="unblock">Pause</button>
   </div>
@@ -72,16 +73,16 @@ layout: default
 </div></section>
 
 <section class="band sand" id="files"><div class="wrap">
- <h2>What opens</h2>
+ <h2>CAD, KiCad, Gerber, FPGA, GDS: what opens</h2>
  <p class="lede">Files are read and drawn on your own device. Nothing is uploaded to a viewing service.</p>
  <ul class="formats">{% for f in site.data.formats %}
   <li><h3>{{ f.name }}</h3><p class="files">{{ f.files }}</p><p>{{ f.does }}</p></li>{% endfor %}
  </ul>
- <p>SolidWorks, Inventor, Fusion and Altium files don't open: have the agent export STEP or Gerber. <a href="{{ docs }}/files.md#what-opens">The full list, with every extension</a></p>
+ <p>SolidWorks, Inventor, Fusion and Altium files don't open: have the agent export STEP or Gerber. <a href="{{ docs }}/files.md#what-opens">The full list, with every extension</a>, and <a href="{{ '/cad-pcb-and-chip-files/' | relative_url }}">how a review goes</a></p>
 </div></section>
 
 <section class="band" id="compare"><div class="wrap">
- <h2>Is it the right one for you?</h2>
+ <h2>How it compares with Codeman and CloudCLI</h2>
  <p class="lede">Uptelier is for one person with several agents running, who is often away from the desk. It shows and relays. It doesn't re-prompt, schedule or approve anything for you.</p>
  <div class="scroll"><table class="stack">
   <caption>Compared with two good projects in the same space, from their documentation and source in December 2026</caption>
@@ -144,19 +145,18 @@ systemctl --user start uptelier</pre></div>
  </div>
  <div class="panel code off" role="tabpanel" id="p-win" aria-labelledby="t-win">
   <p>In PowerShell. After the first line, open a new window, so that it finds Node.js and Git. It runs natively, without WSL or tmux. You also need <a href="https://tailscale.com/">Tailscale</a> signed in on the computer and the phone. <a href="{{ docs }}/windows.md">More on Windows</a></p>
-  <div class="cmd"><pre>winget install OpenJS.NodeJS.LTS Git.Git
-git clone https://github.com/gchen19/uptelier.git $env:USERPROFILE\uptelier
-cd $env:USERPROFILE\uptelier; npm ci
-Copy-Item .env.example .env
-powershell -ExecutionPolicy Bypass -File scripts\install-service.ps1 -Native
-tailscale serve --bg http://localhost:7682</pre></div>
+  {% include install-windows.html %}
  </div>
  <ol class="then">
   <li><strong>On the computer,</strong> open <code>http://localhost:7682</code>.</li>
-  <li><strong>On the phone,</strong> open the <code>https://….ts.net</code> address that <code>tailscale serve</code> prints. <a href="{{ docs }}/setup.md#install-on-iphone-as-a-pwa-optional">Add it to your home screen</a> if you like.</li>
+  <li><strong>On the phone,</strong> open the <code>https://….ts.net</code> address that <code>tailscale serve</code> prints. <a href="{{ '/claude-code-notifications/' | relative_url }}">Add it to your home screen and get notifications</a> if you like.</li>
   <li><strong>Tap +</strong> to start an agent.</li>
  </ol>
  <p>Something doesn't work? <a href="{{ site.repo_url }}#it-doesnt-open-on-another-device">When it doesn't open on another device</a>, or the <a href="{{ docs }}/setup.md">full setup guide</a>.</p>
+</div></section>
+<section class="band sand" id="guides"><div class="wrap">
+ <h2>Guides</h2>
+ {% include guides.html %}
 </div></section>
 </main>
 {% include footer.html %}

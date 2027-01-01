@@ -1,9 +1,16 @@
 title: Uptelier
-description: "Open-source app that shows your AI coding agents on any screen: answer them from your phone, and open the CAD parts, KiCad boards, FPGA and chip designs they make."
+description: "Open source and self-hosted. Answer the AI coding agents on your computer from your phone, and open the CAD parts, KiCad boards and chip layouts they make."
 url: "https://www.uptelier.com"
 baseurl: ""
 repo_url: "https://github.com/gchen19/uptelier"
 markdown: kramdown
+collections:
+  guides:
+    output: true
+    permalink: /:name/
+defaults:
+  - scope: { path: "", type: guides }
+    values: { layout: guide }
 plugins:
   - jekyll-sitemap
 exclude:

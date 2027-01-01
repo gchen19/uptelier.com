@@ -1,0 +1,7 @@
+{% assign rec = site.data.demos[include.id] %}{% unless rec %}{% assign rec = site.data.demos.tabs | where: "id", include.id | first %}{% endunless %}<div class="rec">
+ <div>
+  {% include steps.html for=include.id steps=rec.steps %}
+  <button class="pause" type="button" data-for="{{ include.id }}">Pause</button>
+ </div>
+ {% include screen.html id=include.id alt=rec.alt %}
+</div>
