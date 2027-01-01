@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% if page.url == "/" %}{% assign full_title = "Uptelier: see and steer your AI coding agents from any screen" %}{% else %}{% assign full_title = page.title | append: " · Uptelier" %}{% endif %}{% assign desc = page.description | default: site.description %}
+{% if page.url == "/" %}{% assign full_title = "Uptelier: Claude Code, Codex and other agents on your phone" %}{% else %}{% assign full_title = page.title | append: " · Uptelier" %}{% endif %}{% assign desc = page.description | default: site.description %}
 <title>{{ full_title | escape }}</title>
 <meta name="description" content="{{ desc | escape }}">
 {% if page.noindex %}<meta name="robots" content="noindex">
-{% endif %}<meta property="og:type" content="website">
+{% endif %}<meta property="og:type" content="{% if page.collection == "guides" %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="Uptelier">
 <meta property="og:title" content="{{ full_title | escape }}">
 <meta property="og:description" content="{{ desc | escape }}">
@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
-{% if page.url == "/" %}{% include structured-data.html %}{% endif %}
+{% if page.url == "/" %}{% include structured-data.html %}{% elsif page.collection == "guides" %}{% include structured-data-guide.html %}{% endif %}
 <link rel="icon" href="{{ '/assets/tab.svg' | relative_url }}" type="image/svg+xml">
 <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" sizes="48x48">
 <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">

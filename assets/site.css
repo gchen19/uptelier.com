@@ -112,6 +112,24 @@ pre{margin:0;padding:22px 24px;overflow-x:auto;font-size:15.5px;line-height:1.75
 .copy{width:max-content;position:absolute;top:10px;right:10px;font:500 16px/1 Jost,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid #8d816f;background:#3d362c;color:#fff;cursor:pointer}
 .then{padding-left:22px;margin:0 0 20px}.then li{margin-bottom:8px;max-width:66ch}
 
+/* Guide pages */
+.guide article .wrap{max-width:860px}
+.guide h1{font-size:clamp(36px,4.4vw,54px);margin-bottom:22px}
+.guide h2{font-size:clamp(28px,3vw,36px);margin:56px 0 16px}
+.guide h3{margin:30px 0 8px}
+.guide section h2{margin-top:0}
+.checked{color:var(--soft)}
+.guide article ul,.guide article ol{margin:0 0 20px;padding-left:24px}
+.guide article li{margin-bottom:9px;max-width:64ch}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin:36px 0 44px;padding:32px;border-radius:28px;background:var(--wood);color:#fff}
+.rec .phone{justify-self:center;width:min(100%,270px)}
+.guide article .rec .steps{padding:0;margin:0 0 20px}.guide article .rec .steps li{margin:0}
+.guide table:not(.stack){min-width:0;margin:20px 0 24px}
+.guide table:not(.stack) td{padding-left:0}.guide table:not(.stack) td:nth-child(2),.guide table:not(.stack) th:nth-child(2){background:none;padding-left:16px}.guide table:not(.stack) th{padding-left:0}
+.guides{list-style:none;margin:28px 0 20px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.guides li{border-top:2px solid var(--wood);padding-top:16px}
+.guides p{margin:0;color:var(--soft);font-size:17px}
+
 .wood{background:var(--wood);color:#fff}.wood a{color:#fff}
 footer.band{padding-block:44px}
 footer p{max-width:80ch}
@@ -124,6 +142,7 @@ footer nav a{padding:8px 0}
  .tile{border-radius:0}
  .row,.row.wide,.two{grid-template-columns:minmax(0,1fr)}
  .more,.formats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guides{grid-template-columns:minmax(0,1fr)}
  .stage{max-width:520px;width:100%;margin:0 auto}
  .stage.pair{max-width:none}
 }
@@ -142,13 +161,14 @@ footer nav a{padding:8px 0}
  .stage.pair{padding:20px 14px;gap:10px}
  .stage.pair .phone{border-width:4px;border-radius:16px}.stage.pair .phone video{border-radius:12px}
  .stage.pair .desk{border-width:4px;border-radius:10px}.stage.pair .desk video{border-radius:6px}
- table,tbody,tr,th[scope=row],td{display:block;min-width:0}
- thead{display:none}caption{display:block}
- tr{border-top:2px solid var(--wood);padding:12px 0 16px}
- th,td,td:nth-child(2){border:0;padding:4px 0;background:none}
- th[scope=row]{font-size:20px;padding-bottom:6px}
- td,td:nth-child(2){padding-left:6.2em;text-indent:-6.2em}
- td::before{content:attr(data-l);display:inline-block;width:6.2em;text-indent:0;color:var(--soft)}
+ .rec{grid-template-columns:minmax(0,1fr);padding:24px 20px}.rec .phone{order:-1;width:min(84%,270px)}
+ .stack,.stack tbody,.stack tr,.stack th[scope=row],.stack td{display:block;min-width:0}
+ .stack thead{display:none}.stack caption{display:block}
+ .stack tr{border-top:2px solid var(--wood);padding:12px 0 16px}
+ .stack th,.stack td,.stack td:nth-child(2){border:0;padding:4px 0;background:none}
+ .stack th[scope=row]{font-size:20px;padding-bottom:6px}
+ .stack td,.stack td:nth-child(2){padding-left:6.2em;text-indent:-6.2em}
+ .stack td::before{content:attr(data-l);display:inline-block;width:6.2em;text-indent:0;color:var(--soft)}
  pre{padding:62px 16px 18px;font-size:14.5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

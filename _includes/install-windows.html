@@ -1,0 +1,6 @@
+<div class="cmd"><pre>winget install OpenJS.NodeJS.LTS Git.Git
+git clone https://github.com/gchen19/uptelier.git $env:USERPROFILE\uptelier
+cd $env:USERPROFILE\uptelier; npm ci
+Copy-Item .env.example .env
+powershell -ExecutionPolicy Bypass -File scripts\install-service.ps1 -Native
+tailscale serve --bg http://localhost:7682</pre></div>
