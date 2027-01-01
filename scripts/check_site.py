@@ -10,8 +10,13 @@ release = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
 pages = {str(p.relative_to(site)): p.read_text(encoding="utf-8") for p in sorted(site.rglob("*.html"))}
 problems = []
 
-if release.get("version") and f">{release['version']}</a>" not in pages["index.html"]:
-    problems.append(f"the page does not show release {release['version']}")
+version = release.get("version")
+shown = re.findall(r'Latest release: <a href="([^"]+)">([^<]+)</a>', pages["index.html"])
+if shown != ([(release["url"], version)] if version else []):
+    problems.append(f"the page shows release {shown}, not {version}")
+read = re.findall(r'"softwareVersion": "([^"]+)"', pages["index.html"])
+if read != ([version] if version else []):
+    problems.append(f"the structured data says version {read}, not {version}")
 
 home_ids = re.findall(r'\bid="([^"]+)"', pages["index.html"])
 sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")

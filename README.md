@@ -35,7 +35,16 @@ These are copied by hand from the Uptelier repo, so look at them when it changes
 After new demo recordings, run `scripts/make_demos.sh ../uptelier`. It cuts the phone
 and computer screens out of `docs/demos/`. Then check the caption times in `_data/demos.yml`.
 
-The "Latest release" line fills itself once Uptelier has a GitHub release; the site rebuilds daily.
+## New Uptelier releases
+
+The "Latest release" line, and the version that search engines read, follow Uptelier's GitHub
+releases by themselves. `.github/workflows/follow-release.yml` looks every 15 minutes, and GitHub
+can start it later than that when it is busy. It commits a new release to `_data/release.json` and
+starts the build; without one, nothing is built. Drafts and pre-releases are left out. To have it at
+once: Actions, **Follow Uptelier releases**, **Run workflow**.
+
+GitHub switches such schedules off in a repo with no activity for 60 days. So after 45 quiet days
+the check makes a commit of its own.
 
 ## Preview locally
 

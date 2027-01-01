@@ -1,8 +1,7 @@
 name: Build and deploy site
 
-# Builds on every push to main, once a day and by hand, and checks the result. The
-# daily build picks up a new Uptelier release for the "Latest release" line; until
-# there is a release, the page shows none.
+# Builds on every push to main and by hand, and checks the result. For a new Uptelier
+# release, follow-release.yml updates _data/release.json and starts this.
 #
 # Until GitHub Pages is switched on for this repo (Settings, Pages, Source: GitHub
 # Actions), a run builds and checks the site without deploying it.
@@ -11,8 +10,6 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  schedule:
-    - cron: "37 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -43,14 +40,6 @@ jobs:
             [ "$source" = workflow ] || echo "::warning::Pages also deploys from a branch, so an unchecked build can go live. Set the source to GitHub Actions in Settings, Pages."
           fi
           echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
-      - name: Read the latest Uptelier release, if there is one
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh api repos/gchen19/uptelier/releases/latest > /tmp/rel.json 2> /dev/null; then
-            jq '{version: .tag_name, url: .html_url}' /tmp/rel.json > _data/release.json
-          fi
-          cat _data/release.json
       - uses: actions/configure-pages@v5
         if: steps.pages.outputs.deploy == 'true'
       - uses: actions/jekyll-build-pages@v1
