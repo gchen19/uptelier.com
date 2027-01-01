@@ -37,11 +37,14 @@ and computer screens out of `docs/demos/`. Then check the caption times in `_dat
 
 ## New Uptelier releases
 
-The "Latest release" line, and the version that search engines read, follow Uptelier's GitHub
-releases by themselves. `.github/workflows/follow-release.yml` looks every 15 minutes, and GitHub
-can start it later than that when it is busy. It commits a new release to `_data/release.json` and
-starts the build; without one, nothing is built. Drafts and pre-releases are left out. To have it at
-once: Actions, **Follow Uptelier releases**, **Run workflow**.
+The "Latest release" line follows Uptelier's GitHub releases by itself, in two ways. Drafts and
+pre-releases are left out of both.
+
+- `assets/site.js` asks GitHub when the page opens, so visitors see a new release at once.
+- `.github/workflows/follow-release.yml` puts it into the page itself, which search engines read. It
+  commits the release to `_data/release.json` and starts the build; without a new one, nothing is
+  built. It is set to look every 15 minutes, but GitHub often starts such checks hours late. To have
+  it at once: Actions, **Follow Uptelier releases**, **Run workflow**.
 
 GitHub switches such schedules off in a repo with no activity for 60 days. So after 45 quiet days
 the check makes a commit of its own.

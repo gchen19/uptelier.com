@@ -11,7 +11,7 @@ pages = {str(p.relative_to(site)): p.read_text(encoding="utf-8") for p in sorted
 problems = []
 
 version = release.get("version")
-shown = re.findall(r'Latest release: <a href="([^"]+)">([^<]+)</a>', pages["index.html"])
+shown = re.findall(r'Latest release: <a id="release" href="([^"]+)">([^<]+)</a>', pages["index.html"])
 if shown != ([(release["url"], version)] if version else []):
     problems.append(f"the page shows release {shown}, not {version}")
 read = re.findall(r'"softwareVersion": "([^"]+)"', pages["index.html"])

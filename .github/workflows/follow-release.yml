@@ -2,6 +2,7 @@ name: Follow Uptelier releases
 
 # Every 15 minutes: is there a new Uptelier release? If so, note it in
 # _data/release.json and start "Build and deploy site". Otherwise nothing is built.
+# GitHub can start this hours late; assets/site.js covers that time for visitors.
 # To have it at once, start this by hand (Run workflow).
 on:
   schedule:

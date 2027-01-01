@@ -82,4 +82,17 @@
     });
     box.append(b);
   }
+
+  // Latest release: the build can be hours behind, so ask GitHub. Without an answer the built line stays.
+  const release = document.getElementById('release');
+  if (release) {
+    fetch('https://api.github.com/repos/gchen19/uptelier/releases/latest')
+      .then((r) => (r.ok ? r.json() : {}))
+      .then(({ tag_name: tag = '', html_url: url = '' }) => {
+        if (!/^v\d[\w.+-]*$/.test(tag) || !url.startsWith('https://github.com/gchen19/uptelier/releases/')) return;
+        release.textContent = tag;
+        release.href = url;
+      })
+      .catch(() => {});
+  }
 }
